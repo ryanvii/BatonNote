@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batonnote"
+version = "0.1.0b1"
+requires-python = ">=3.10"
+description = "Local Markdown handoffs for Claude Code, Codex and Antigravity with reviewable drafts and transcript search"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["agent-memory", "handoff", "codex", "claude-code", "antigravity"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ryanvii/BatonNote"
+Documentation = "https://github.com/ryanvii/BatonNote/blob/main/docs/guide.md"
+Issues = "https://github.com/ryanvii/BatonNote/issues"
+
+[project.scripts]
+batonnote = "batonnote.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["batonnote"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.setuptools.package-data]
+batonnote = ["skills/batonnote/SKILL.md", "skills/batonnote/agents/openai.yaml"]

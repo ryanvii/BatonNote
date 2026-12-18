@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-labelledby="title desc">
+<title id="title">BatonNote · example handoff</title>
+<desc id="desc">Two agents draft changes. A reviewed note reaches the next session. A competing draft based on the old version is held for review.</desc>
+<defs>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="24" height="24"><circle cx="2" cy="2" r="1" fill="#23344a"/></pattern>
+</defs>
+<rect width="1120" height="400" rx="22" fill="#0b1524"/>
+<rect x="6" y="6" width="1108" height="388" rx="20" fill="url(#dots)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<g transform="translate(40 35) rotate(-35 20 20)">
+<rect x="8" y="-3" width="13" height="37" rx="6" fill="#5fe0be"/>
+<rect x="25" y="8" width="13" height="37" rx="6" fill="#a5bbff"/>
+</g>
+<text x="99" y="67" fill="#f8fbff" font-size="35" font-weight="bold">BatonNote</text>
+<text x="1074" y="62" text-anchor="end" fill="#aec0d8" font-family="monospace" font-size="16" letter-spacing="2">EXAMPLE  /  KESTREL</text>
+<g stroke="#364962" stroke-width="1.5">
+<rect x="44" y="106" rx="15" width="357" height="103" fill="#13253a"/>
+<rect x="44" y="237" rx="15" width="357" height="114" fill="#13253a"/>
+<rect x="513" y="106" rx="15" width="562" height="245" fill="#101f33"/>
+</g>
+<g font-size="18" font-family="monospace">
+<text x="66" y="141" fill="#71e6c6">REVIEWED</text>
+<text x="66" y="272" fill="#ffcc82">OLDER BASE</text>
+<text x="542" y="146" fill="#71e6c6">$ batonnote resume</text>
+</g>
+<g font-size="21" fill="#f0f6ff">
+<text x="66" y="179">Claude Code · package check</text>
+<text x="66" y="307">Codex · earlier draft</text>
+<text x="66" y="333" fill="#ffcc82" font-size="17">Held for reconciliation</text>
+</g>
+<path d="M410 157H500M490 147l10 10-10 10" fill="none" stroke="#71e6c6" stroke-width="3"/>
+<path d="M410 292H472" stroke="#ffcc82" stroke-dasharray="6 5" stroke-width="2.5"/>
+<path d="M479 280v24" stroke="#ffcc82" stroke-width="3"/>
+<path d="M540 170H1046" stroke="#364962" stroke-width="1.5"/>
+<g fill="#acc3ff" font-size="20" font-weight="bold">
+<text x="542" y="213">Done</text><text x="542" y="262">Check</text><text x="542" y="311">Next</text>
+</g>
+<g fill="#f0f6ff" font-size="21">
+<text x="644" y="213">Install test passed.</text>
+<text x="644" y="262">Does the package include private code?</text>
+<text x="644" y="311">List the files and wait for approval.</text>
+</g>
+</g>
+</svg>

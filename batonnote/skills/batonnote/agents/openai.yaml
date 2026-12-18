@@ -1,0 +1,4 @@
+interface:
+  display_name: "BatonNote"
+  short_description: "Resume work or prepare a reviewable project handoff"
+  default_prompt: "Use $batonnote to check where this project left off and verify the next step."

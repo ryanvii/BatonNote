@@ -56,6 +56,7 @@ class Case(unittest.TestCase):
                 "--a",
             ],
             capture_output=True,
+            check=False,
             text=True,
             timeout=10,
         )
@@ -111,9 +112,11 @@ class Case(unittest.TestCase):
 
     def test_write_failure_preserves_original(self):
         old = self.path.read_bytes()
-        with patch("batonnote.vault.os.replace", side_effect=OSError("simulated")):
-            with self.assertRaises(OSError):
-                self.v.save(self.base, *DRAFT, True)
+        with (
+            patch("batonnote.vault.os.replace", side_effect=OSError("simulated")),
+            self.assertRaises(OSError),
+        ):
+            self.v.save(self.base, *DRAFT, True)
         self.assertEqual(old, self.path.read_bytes())
         self.assertEqual(self.v.issues(), [])
         self.assertFalse(list(self.path.parent.glob("*.tmp")))

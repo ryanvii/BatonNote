@@ -12,7 +12,7 @@ python3 -m batonnote demo --json
 For a packaging check, install build and Ruff in a development environment.
 
 ```sh
-python3 -m pip install build ruff
+python3 -m pip install build ruff==0.17.8
 ruff check .
 ruff format --check .
 python3 -m build

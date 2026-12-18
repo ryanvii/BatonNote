@@ -5,9 +5,9 @@ import json
 import sys
 from pathlib import Path
 
-from . import archive, notes, workspace, __version__
-from .vault import Vault, init
+from . import __version__, archive, notes, workspace
 from .demo import demo, render
+from .vault import Vault, init
 
 
 def parse(argv):

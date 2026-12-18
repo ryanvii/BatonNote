@@ -4,11 +4,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path
 from datetime import timedelta
+from pathlib import Path
 from unittest.mock import patch
 
-from batonnote import archive, notes, workspace as ws
+from batonnote import archive, notes
+from batonnote import workspace as ws
 from batonnote.demo import demo
 from batonnote.vault import Vault, now
 
@@ -213,6 +214,7 @@ class Flow(unittest.TestCase):
                 [sys.executable, "-m", "batonnote", "hook", "antigravity"],
                 input=text,
                 capture_output=True,
+                check=False,
                 timeout=5,
             )
             self.assertEqual((p.returncode, p.stdout, p.stderr), (0, b"", b""))

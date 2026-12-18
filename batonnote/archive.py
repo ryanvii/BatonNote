@@ -4,7 +4,7 @@ import heapq
 import json
 import re
 
-from .vault import CAUTION, SECRET, IGNORE, digest, line, local, regular, timestamp, write_new
+from .vault import CAUTION, IGNORE, SECRET, digest, line, local, regular, timestamp, write_new
 
 MAX_FILE = 32 * 1024 * 1024
 SOURCES = ("codex", "claude", "antigravity")
@@ -62,11 +62,13 @@ def event(source, row):
     role = {"USER_INPUT": "user", "PLANNER_RESPONSE": "assistant"}.get(kind)
     text = body_text(row.get("content"))
     if role == "user":
-        match = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", text, re.S)
+        match = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", text, re.DOTALL)
         text = (
             match[1]
             if match
-            else re.sub(r"<ADDITIONAL_METADATA>.*?</ADDITIONAL_METADATA>", "", text, flags=re.S)
+            else re.sub(
+                r"<ADDITIONAL_METADATA>.*?</ADDITIONAL_METADATA>", "", text, flags=re.DOTALL
+            )
         )
     return row.get("created_at"), role, text, "step"
 
@@ -80,7 +82,7 @@ def prepare(source, data):
         try:
             row = json.loads(raw)
             if not isinstance(row, dict):
-                raise ValueError
+                raise TypeError("Expected a JSON object")
             msg = event(source, row)
             if not msg or msg[1] not in ROLES or not msg[2].strip():
                 continue
@@ -168,7 +170,7 @@ def records(vault, prefix=""):
 def find(vault, query, role=None, limit=5):
     if not 1 <= limit <= 20 or role not in (*ROLES, None):
         raise ValueError("Expected user/assistant and a limit between 1 and 20")
-    pattern = re.compile(re.escape(line(query, 120)), re.I)
+    pattern = re.compile(re.escape(line(query, 120)), re.IGNORECASE)
 
     def matches():
         for r in records(vault):

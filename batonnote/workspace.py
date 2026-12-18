@@ -2,8 +2,8 @@
 
 import json
 import os
-from pathlib import Path
 from importlib.resources import files
+from pathlib import Path
 
 from .vault import Vault, digest, init, line, local, regular, write_new
 

@@ -33,7 +33,7 @@ def digest(data):
 
 
 def timestamp(value):
-    if not isinstance(value, str):
+    if not isinstance(value, str) or not value.strip():
         raise ValueError("Missing timestamp")
     dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if dt.tzinfo is None:

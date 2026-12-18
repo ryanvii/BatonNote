@@ -60,10 +60,10 @@ def demo(zh=False):
             "demo": "fiction",
             "resume": vault.resume(),
             "older_writer": conflict,
-            "history": list(
+            "history": [
                 archive.show(vault, r["ref"])
                 for r in sorted(archive.records(vault), key=lambda r: r["time"])
-            ),
+            ],
         }
 
 

@@ -8,12 +8,12 @@ from .vault import (
     MAX_NOTE,
     digest,
     line,
+    needs_review,
+    now,
     regular,
     replace,
-    write_new,
-    now,
-    needs_review,
     timestamp,
+    write_new,
 )
 
 LESSONS = "projects/lessons.md"

@@ -2,11 +2,11 @@
 
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import venv
+from pathlib import Path
 
 
 def check(wheel, root):
@@ -51,6 +51,7 @@ def check(wheel, root):
             env=env,
             cwd=project,
             capture_output=True,
+            check=False,
             timeout=12,
         )
         if p.returncode != code:
